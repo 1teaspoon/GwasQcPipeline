@@ -227,5 +227,5 @@ class Ancestry:
             .rename_axis("Ancestry Group")
             .map(number_formater)
             .sort_index()
-            .to_markdown()
+            .to_frame().pipe(lambda df: "| " + " | ".join(df.reset_index().columns) + " |\n|" + "|".join(["---"] * len(df.reset_index().columns)) + "|\n" + "\n".join("| " + " | ".join(str(v) for v in row) + " |" for row in df.reset_index().values))
         )

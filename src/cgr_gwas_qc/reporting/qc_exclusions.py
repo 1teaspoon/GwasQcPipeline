@@ -178,4 +178,4 @@ def add_totals(df, axis=0, name="total"):
 
 
 def to_pretty_markdown(df: pd.DataFrame) -> str:
-    return df.applymap(number_formater).to_markdown()
+    return df.applymap(number_formater).pipe(lambda df: "| " + " | ".join(str(c) for c in df.reset_index().columns) + " |\n" + "|" + "|".join("---" for _ in df.reset_index().columns) + "|\n" + "\n".join("| " + " | ".join(str(v) for v in row) + " |" for row in df.reset_index().values))

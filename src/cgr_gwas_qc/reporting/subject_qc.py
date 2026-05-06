@@ -95,7 +95,7 @@ class SexVerification:
             .rename(REPORT_NAME_MAPPER, axis=1)
             .set_index("Sample_ID")
             .fillna({"XY characters": "Not Analyzed"})
-            .to_markdown()
+            .pipe(lambda s: "| " + " | ".join(str(c) for c in s.reset_index().columns) + " |\n" + "|" + "|".join("---" for _ in s.reset_index().columns) + "|\n" + "\n".join("| " + " | ".join(str(v) for v in row) + " |" for row in s.reset_index().values))
         )
 
 
